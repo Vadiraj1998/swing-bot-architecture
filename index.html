@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swing bot system map</title>
+<style>
+html,body{margin:0;background:#0f1115;color:#cfd3da;font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+header{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#0f1115;border-bottom:1px solid #2a2e36;z-index:1}
+header b{flex:1;font-weight:600}
+button,a.btn{background:#1c2028;color:#cfd3da;border:1px solid #2a2e36;border-radius:6px;padding:5px 11px;cursor:pointer;text-decoration:none;font:inherit}
+#z{min-width:44px;text-align:center;opacity:.7}
+#wrap{overflow:auto;height:calc(100vh - 47px);background:#fff}
+#map{display:block;width:100%;height:auto;cursor:zoom-in}
+</style></head><body>
+<header><b>Swing bot · system map</b>
+<button onclick="zoom(1/1.4)">−</button><span id="z">Fit</span><button onclick="zoom(1.4)">+</button>
+<button onclick="fit()">Fit</button><a class="btn" href="system_map.svg" download>SVG</a></header>
+<div id="wrap"><img id="map" src="system_map.svg" alt="Architecture and daily schedule of the swing trading bot"></div>
+<script>
+const img=document.getElementById('map'),lbl=document.getElementById('z'),wrap=document.getElementById('wrap');
+function fit(){img.style.width='100%';lbl.textContent='Fit';img.style.cursor='zoom-in'}
+function zoom(f,cx,cy){const r=img.getBoundingClientRect(),nat=img.naturalWidth||2000;
+ const nw=Math.max(wrap.clientWidth*0.5,Math.min(r.width*f,nat*4));
+ const px=(cx??wrap.clientWidth/2)+wrap.scrollLeft,py=(cy??wrap.clientHeight/2)+wrap.scrollTop,k=nw/r.width;
+ img.style.width=nw+'px';wrap.scrollLeft=px*k-(cx??wrap.clientWidth/2);wrap.scrollTop=py*k-(cy??wrap.clientHeight/2);
+ lbl.textContent=Math.round(nw/nat*100)+'%';img.style.cursor='zoom-out'}
+img.addEventListener('dblclick',e=>{const r=wrap.getBoundingClientRect();lbl.textContent==='Fit'?zoom(2.2,e.clientX-r.left,e.clientY-r.top):fit()});
+wrap.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const r=wrap.getBoundingClientRect();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+</script></body></html>
