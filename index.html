@@ -11,8 +11,8 @@ button,a.btn{background:#1c2028;color:#cfd3da;border:1px solid #2a2e36;border-ra
 </style></head><body>
 <header><b>Swing bot · system map</b>
 <button onclick="zoom(1/1.4)">−</button><span id="z">Fit</span><button onclick="zoom(1.4)">+</button>
-<button onclick="fit()">Fit</button><a class="btn" href="system_map.svg" download>SVG</a></header>
-<div id="wrap"><img id="map" src="system_map.svg" alt="Architecture and daily schedule of the swing trading bot"></div>
+<button onclick="fit()">Fit</button><a class="btn" href="system_map.svg?v=1797758978" download>SVG</a></header>
+<div id="wrap"><img id="map" src="system_map.svg?v=1797758978" alt="Architecture and daily schedule of the swing trading bot"></div>
 <script>
 const img=document.getElementById('map'),lbl=document.getElementById('z'),wrap=document.getElementById('wrap');
 function fit(){img.style.width='100%';lbl.textContent='Fit';img.style.cursor='zoom-in'}
