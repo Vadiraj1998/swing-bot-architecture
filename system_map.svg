@@ -73,8 +73,8 @@
 <text x="12" y="1380.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">08:45 market_archive instruments</tspan></text>
 <rect x="0" y="1414" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
 <text x="12" y="1448.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:04 snapshot_service run</tspan></text>
-<rect x="0" y="1482" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
-<text x="12" y="1516.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:12 account_tracker reconcile</tspan></text>
+<rect x="0" y="1550" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="1584.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:12 account_tracker reconcile</tspan></text>
 <text x="296" y="962.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Open</tspan></text>
 <text x="296" y="991.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:15 - 10:00</tspan></text>
 <rect x="296" y="1006" width="272" height="60" rx="10" fill="#FFD3A6" stroke="#00000014"/>
@@ -215,8 +215,10 @@
 <text x="1196" y="2404.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">UNTESTED - crash reconciliation.</tspan><tspan font-weight="400"> The code exists, but a controlled</tspan></text><text x="1196" y="2423.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">kill-mid-position test has never been run</tspan></text>
 <rect x="0" y="2464" width="568" height="76" rx="10" fill="#F9C5D5" stroke="#00000014"/>
 <text x="12" y="2496.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">UNTESTED - partial fills.</tspan><tspan font-weight="400"> The duplicate guard covers retries, not an</tspan></text><text x="12" y="2515.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">order that only partly fills</tspan></text>
-<rect x="592" y="2464" width="568" height="76" rx="10" fill="#F9C5D5" stroke="#00000014"/>
-<text x="604" y="2496.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">CHECK - token sync fails at 07:45.</tspan><tspan font-weight="400"> Confirm a failure alerts you before</tspan></text><text x="604" y="2515.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">the 09:30 entries</tspan></text>
+<rect x="592" y="2464" width="568" height="76" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="604" y="2487.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">Token sync fails at 07:45</tspan><tspan font-weight="400"> - the sync Telegrams login / exchange errors;</tspan></text><text x="604" y="2506.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">token_check at 09:05 tests the token with Kite and alerts before the</tspan></text><text x="604" y="2524.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:30 entries</tspan></text>
+<rect x="0" y="1482" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="136.0" y="1506.8" font-size="14" fill="#1f2328" text-anchor="middle"><tspan font-weight="400">09:05 token_check</tspan></text><text x="136.0" y="1525.3" font-size="14" fill="#1f2328" text-anchor="middle"><tspan font-weight="400">Telegram if Kite token is invalid</tspan></text>
 <path d="M300 120.0 L460 120.0" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#ah)"/>
 <rect x="357.5" y="99.0" width="45" height="18" rx="4" fill="#ffffff"/>
 <text x="380.0" y="112.0" font-size="12" fill="#5c5a55" text-anchor="middle">ticks</text>

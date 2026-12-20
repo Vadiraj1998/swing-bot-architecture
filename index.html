@@ -63,7 +63,7 @@ svg{position:absolute;left:0;top:0;pointer-events:none;z-index:3}svg path{fill:n
 <div class="s k-gray" style="left:80px;top:1568px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>08:45 corp_actions kitecheck</span></div>
 <div class="s k-gray" style="left:80px;top:1636px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>08:45 market_archive instruments</span></div>
 <div class="s k-gray" style="left:80px;top:1704px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:04 snapshot_service run</span></div>
-<div class="s k-gray" style="left:80px;top:1772px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:12 account_tracker reconcile</span></div>
+<div class="s k-gray" style="left:80px;top:1840px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:12 account_tracker reconcile</span></div>
 <h3 class="t" style="left:376px;top:1226px;font-size:26px;white-space:nowrap;">Open</h3>
 <p class="t" style="left:376px;top:1268px;font-size:13px;white-space:nowrap;">09:15 - 10:00</p>
 <div class="s k-orange" style="left:376px;top:1296px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:16 liquid_park morning<br>redeem LIQUIDCASE for buys</span></div>
@@ -139,7 +139,8 @@ svg{position:absolute;left:0;top:0;pointer-events:none;z-index:3}svg path{fill:n
 <div class="s k-gray" style="left:672px;top:2662px;width:568px;height:76px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Server lost</b> - daily backup to OCI Object Storage 07:30 + Google Drive; code in GitHub</span></div>
 <div class="s k-pink" style="left:1264px;top:2662px;width:568px;height:76px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>UNTESTED - crash reconciliation.</b> The code exists, but a controlled kill-mid-position test has never been run</span></div>
 <div class="s k-pink" style="left:80px;top:2754px;width:568px;height:76px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>UNTESTED - partial fills.</b> The duplicate guard covers retries, not an order that only partly fills</span></div>
-<div class="s k-pink" style="left:672px;top:2754px;width:568px;height:76px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>CHECK - token sync fails at 07:45.</b> Confirm a failure alerts you before the 09:30 entries</span></div>
+<div class="s k-gray" style="left:672px;top:2754px;width:568px;height:76px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Token sync fails at 07:45</b> - the sync Telegrams login / exchange errors; token_check at 09:05 tests the token with Kite and alerts before the 09:30 entries</span></div>
+<div class="s k-gray" style="left:80px;top:1772px;width:272px;height:60px;font-size:13px;text-align:center;justify-content:center"><span>09:05 token_check<br>Telegram if Kite token is invalid</span></div>
 <i class="l" style="left:460.0px;top:402.0px">ticks</i>
 <i class="l" style="left:920.0px;top:402.0px">writes</i>
 <i class="l" style="left:460.0px;top:458.0px">orders, GTTs</i>
