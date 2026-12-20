@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -290 1880 2650" width="1880" height="2650" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="-80" y="-290" width="1880" height="2650" fill="#ffffff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+<rect x="-40" y="0" width="1800" height="700" rx="14" fill="#FAF9F6" stroke="#D8D5CE" stroke-width="1.5"/>
+<text x="-36" y="-10.0" font-size="18" fill="#5c5a55" text-anchor="start"><tspan font-weight="700">Architecture: what talks to what</tspan></text>
+<rect x="-40" y="800" width="1800" height="1060" rx="14" fill="#FAF9F6" stroke="#D8D5CE" stroke-width="1.5"/>
+<text x="-36" y="790.0" font-size="18" fill="#5c5a55" text-anchor="start"><tspan font-weight="700">Daily schedule - IST, weekdays unless noted (crontab is in UTC: subtract 5:30)</tspan></text>
+<rect x="-40" y="1960" width="1800" height="330" rx="14" fill="#FAF9F6" stroke="#D8D5CE" stroke-width="1.5"/>
+<text x="-36" y="1950.0" font-size="18" fill="#5c5a55" text-anchor="start"><tspan font-weight="700">Problems found in the 20 Dec inventory</tspan></text>
+<text x="0" y="-184.4" font-size="48" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Zerodha swing bot - system map</tspan></text>
+<text x="0" y="-144.8" font-size="16" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Everything that runs on an OCI ARM server for the swing bot, as of 20 Dec 2026. </tspan><tspan font-weight="700">Top:</tspan><tspan font-weight="400"> 5 always-on services, the files they share, and what they talk</tspan></text><text x="0" y="-123.7" font-size="16" fill="#1f2328" text-anchor="start"><tspan font-weight="400">to. </tspan><tspan font-weight="700">Bottom:</tspan><tspan font-weight="400"> 60 cron jobs in the order they run through a trading day (IST). Orange = places real orders or moves money. Pink = a problem found in</tspan></text><text x="0" y="-102.6" font-size="16" fill="#1f2328" text-anchor="start"><tspan font-weight="400">the 20 Dec inventory. Update this board and claude/system_map.md whenever a part is added or changed.</tspan></text>
+<rect x="1340" y="-170" width="300" height="44" rx="10" fill="#FFD3A6" stroke="#00000014"/>
+<text x="1490.0" y="-143.9" font-size="14" fill="#1f2328" text-anchor="middle"><tspan font-weight="400">Places real orders / moves money</tspan></text>
+<rect x="1340" y="-116" width="300" height="44" rx="10" fill="#F9C5D5" stroke="#00000014"/>
+<text x="1490.0" y="-89.9" font-size="14" fill="#1f2328" text-anchor="middle"><tspan font-weight="400">Problem found 20 Dec - see bottom</tspan></text>
+<text x="0" y="54.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">External</tspan></text>
+<text x="460" y="54.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Always-on services (systemd)</tspan></text>
+<text x="920" y="54.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">State &amp; data files</tspan></text>
+<text x="1380" y="54.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">What you see</tspan></text>
+<rect x="0" y="84" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="114.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">Kite Connect API</tspan></text><text x="12" y="133.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">quotes, ticks, orders, GTTs, history</tspan></text>
+<rect x="0" y="180" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="210.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">NSE website</tspan></text><text x="12" y="229.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">holidays, corporate actions, bhav</tspan></text>
+<rect x="0" y="276" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="316.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">Telegram</tspan><tspan font-weight="400"> (+ Discord)</tspan></text>
+<rect x="0" y="372" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="393.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">Backups</tspan></text><text x="12" y="412.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">OCI Object Storage 07:30, Google</tspan></text><text x="12" y="430.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Drive (rclone)</tspan></text>
+<rect x="0" y="468" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="508.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">GitHub</tspan><tspan font-weight="400"> zerodha-swing-bot</tspan></text>
+<rect x="460" y="84" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="472" y="114.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">price_cache</tspan><tspan font-weight="400"> - WebSocket ticks</tspan></text><text x="472" y="133.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">self-restarts if feed silent 180 s</tspan></text>
+<rect x="460" y="180" width="300" height="72" rx="10" fill="#FFD3A6" stroke="#00000014"/>
+<text x="472" y="210.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">swing_trader</tspan><tspan font-weight="400"> - entries 09:30, exits,</tspan></text><text x="472" y="229.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">GTTs, special sessions (Muhurat)</tspan></text>
+<rect x="460" y="276" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="472" y="316.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">pnl_tracker</tspan><tspan font-weight="400"> - live MTM every 5 min</tspan></text>
+<rect x="460" y="372" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="472" y="412.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">swing_dash</tspan><tspan font-weight="400"> - API + React dashboard</tspan></text>
+<rect x="460" y="468" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="472" y="508.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">paper_watch</tspan><tspan font-weight="400"> - paper book</tspan></text>
+<rect x="460" y="564" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="472" y="585.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">All 3 trading services restart 07:45</tspan></text><text x="472" y="604.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">daily</tspan></text><text x="472" y="622.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">after the Kite token sync</tspan></text>
+<rect x="920" y="84" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="932" y="114.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">state/price_cache.json</tspan></text><text x="932" y="133.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">latest prices</tspan></text>
+<rect x="920" y="180" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="932" y="210.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">state/swing_state.json</tspan></text><text x="932" y="229.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">positions + closed trades</tspan></text>
+<rect x="920" y="276" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="932" y="306.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">pnl_daily.csv, account.json,</tspan></text><text x="932" y="325.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">liquid.json</tspan></text>
+<rect x="920" y="372" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="932" y="402.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">data95 / data210_kite_clean_v2</tspan></text><text x="932" y="421.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">F&amp;O daily candles, refreshed 16:20</tspan></text>
+<rect x="920" y="468" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="932" y="498.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">data_cash/ 2,600 non-F&amp;O stocks</tspan></text><text x="932" y="517.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">+ NIFTYBEES, updated 17:00</tspan></text>
+<rect x="920" y="564" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="932" y="594.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">state/nse_holidays.json</tspan></text><text x="932" y="613.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">synced from NSE 20:37 daily</tspan></text>
+<rect x="1380" y="84" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1392" y="105.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">React dashboard /app</tspan></text><text x="1392" y="124.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">served by swing_dash, incl. Weekly X</tspan></text><text x="1392" y="142.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">card</tspan></text>
+<rect x="1380" y="180" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1392" y="201.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">Telegram alerts</tspan></text><text x="1392" y="220.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">trades, failures, stress, Saturday</tspan></text><text x="1392" y="238.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">card</tspan></text>
+<rect x="1380" y="276" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1392" y="306.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">decisions.csv + README</tspan></text><text x="1392" y="325.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">via log_decision.py, in git</tspan></text>
+<rect x="1380" y="372" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1392" y="402.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">Backtests &amp; research</tspan></text><text x="1392" y="421.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">backtest_portfolio.py, ~/intraday_lab</tspan></text>
+<text x="0" y="866.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Pre-market</tspan></text>
+<text x="0" y="895.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">07:30 - 09:15</tspan></text>
+<rect x="0" y="910" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="944.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">07:30 backup_to_oci (daily)</tspan></text>
+<rect x="0" y="978" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="993.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">07:45 Kite token sync, restart</tspan></text><text x="12" y="1012.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">trader + price_cache + pnl</tspan></text><text x="12" y="1030.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">(daily)</tspan></text>
+<rect x="0" y="1046" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="1080.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">08:30 reminders (daily)</tspan></text>
+<rect x="0" y="1114" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="1148.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">08:45 cert_check (daily)</tspan></text>
+<rect x="0" y="1182" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="1216.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">08:45 corp_actions kitecheck</tspan></text>
+<rect x="0" y="1250" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="1284.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">08:45 market_archive instruments</tspan></text>
+<rect x="0" y="1318" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="1352.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:04 snapshot_service run</tspan></text>
+<rect x="0" y="1386" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="1420.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:12 account_tracker reconcile</tspan></text>
+<text x="296" y="866.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Open</tspan></text>
+<text x="296" y="895.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:15 - 10:00</tspan></text>
+<rect x="296" y="910" width="272" height="60" rx="10" fill="#FFD3A6" stroke="#00000014"/>
+<text x="308" y="934.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:16 liquid_park morning</tspan></text><text x="308" y="953.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">redeem LIQUIDCASE for buys</tspan></text>
+<rect x="296" y="978" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="308" y="1012.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:16 entry_quote snap</tspan></text>
+<rect x="296" y="1046" width="272" height="60" rx="10" fill="#FFD3A6" stroke="#00000014"/>
+<text x="308" y="1070.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:20 corp_actions gtt</tspan></text><text x="308" y="1089.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">re-place adjusted GTTs</tspan></text>
+<rect x="296" y="1114" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="308" y="1148.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:29 entry_quote snap</tspan></text>
+<rect x="296" y="1182" width="272" height="60" rx="10" fill="#FFD3A6" stroke="#00000014"/>
+<text x="308" y="1206.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">09:30 swing_trader entries</tspan></text><text x="308" y="1225.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">(inside the service)</tspan></text>
+<rect x="296" y="1250" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="308" y="1284.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">10:00 entry_quote snap</tspan></text>
+<text x="592" y="866.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Market hours</tspan></text>
+<text x="592" y="895.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">repeating, 08:30 - 16:25</tspan></text>
+<rect x="592" y="910" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="604" y="925.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">every 5 min: paper_book,</tspan></text><text x="604" y="944.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">ostop_shadow,</tspan></text><text x="604" y="962.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">peak_tracker, ars_opt_dry</tspan></text>
+<rect x="592" y="978" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="604" y="1002.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">every 5 min to 15:25:</tspan></text><text x="604" y="1021.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">capacity_shadow</tspan></text>
+<rect x="592" y="1046" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="604" y="1070.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">every 30 min: fut_shadow snap,</tspan></text><text x="604" y="1089.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">account_tracker status</tspan></text>
+<rect x="592" y="1114" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="604" y="1148.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">:05 and :35: fut_shadow run</tspan></text>
+<rect x="592" y="1182" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="604" y="1206.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">every 10 min: snapshot_service</tspan></text><text x="604" y="1225.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">watchdog (restarts if missing)</tspan></text>
+<rect x="592" y="1250" width="272" height="60" rx="10" fill="#FFD3A6" stroke="#00000014"/>
+<text x="604" y="1274.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15:00 liquid_park auto</tspan></text><text x="604" y="1293.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">park idle cash in LIQUIDCASE</tspan></text>
+<rect x="592" y="1318" width="272" height="60" rx="10" fill="#FFD3A6" stroke="#00000014"/>
+<text x="604" y="1342.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15:20 futures-only max-hold exits</tspan></text><text x="604" y="1361.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">(inside swing_trader)</tspan></text>
+<text x="888" y="866.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Close</tspan></text>
+<text x="888" y="895.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15:45 - 16:30</tspan></text>
+<rect x="888" y="910" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="944.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15:47 market_archive eod</tspan></text>
+<rect x="888" y="978" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1012.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15:50 account_tracker snapshot</tspan></text>
+<rect x="888" y="1046" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1080.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15:50 nse_extras kite</tspan></text>
+<rect x="888" y="1114" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1148.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15:55 peak_tracker summary</tspan></text>
+<rect x="888" y="1182" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1216.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15:55 pnl_daily</tspan></text>
+<rect x="888" y="1250" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1284.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15:55 snapshot_service finalize</tspan></text>
+<rect x="888" y="1318" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1342.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">16:00 swing_scanner</tspan></text><text x="900" y="1361.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">next-day signals + regime</tspan></text>
+<rect x="888" y="1386" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1420.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">16:05 liquid_park status</tspan></text>
+<rect x="888" y="1454" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1488.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">16:10 capacity_shadow eod</tspan></text>
+<rect x="888" y="1522" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1556.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">16:15 capital_advisor</tspan></text>
+<rect x="888" y="1590" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="900" y="1614.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">16:20 refresh_daily</tspan></text><text x="900" y="1633.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">F&amp;O data re-download</tspan></text>
+<text x="1184" y="866.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Evening</tspan></text>
+<text x="1184" y="895.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">16:30 - 24:00</tspan></text>
+<rect x="1184" y="910" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="944.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">16:30-23:25 paper_book MCX, 5 min</tspan></text>
+<rect x="1184" y="978" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1012.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">17:00 corp_actions check</tspan></text>
+<rect x="1184" y="1046" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1080.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">17:00 cash_update (data_cash)</tspan></text>
+<rect x="1184" y="1114" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1129.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">17:20 stress_alert</tspan></text><text x="1196" y="1148.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">market-stress Telegram</tspan></text><text x="1196" y="1166.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">(start/clear)</tspan></text>
+<rect x="1184" y="1182" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1216.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">18:30 expiry_minutes</tspan></text>
+<rect x="1184" y="1250" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1284.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">20:30 bhav_daily</tspan></text>
+<rect x="1184" y="1318" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1352.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">20:35 nse_extras run</tspan></text>
+<rect x="1184" y="1386" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1420.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">20:37 nse_holiday_sync (daily)</tspan></text>
+<rect x="1184" y="1454" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1488.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">21:00 bhav_idx_download</tspan></text>
+<rect x="1184" y="1522" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1556.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">22:00 market_archive sync (daily)</tspan></text>
+<rect x="1184" y="1590" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1624.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">23:45 market_archive eod-mcx</tspan></text>
+<rect x="1184" y="1658" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="1692.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">23:50 expiry_minutes MCX</tspan></text>
+<text x="1480" y="866.6" font-size="28" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Weekly / monthly</tspan></text>
+<rect x="1480" y="910" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="944.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Fri 16:15 capacity_shadow report</tspan></text>
+<rect x="1480" y="978" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1012.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Fri 16:20 ars_opt_dry report</tspan></text>
+<rect x="1480" y="1046" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1080.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Fri 21:30 shortfall_report</tspan></text>
+<rect x="1480" y="1114" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1148.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Sat 10:00 maintenance all</tspan></text>
+<rect x="1480" y="1182" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1216.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Sat 18:00 share_weekly - X card</tspan></text>
+<rect x="1480" y="1250" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1284.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Sun 08:30 weekly_snapshot</tspan></text>
+<rect x="1480" y="1318" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1352.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Sun 11:30 cash_download</tspan></text>
+<rect x="1480" y="1386" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1420.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Sun 18:00 lot_refresh</tspan></text>
+<rect x="1480" y="1454" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1488.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Sun 18:05 ostop_shadow summary</tspan></text>
+<rect x="1480" y="1522" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1556.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">1st 17:30 parity_monthly</tspan></text>
+<rect x="1480" y="1590" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1624.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Quarterly 10:00 maintenance</tspan></text>
+<rect x="1480" y="1658" width="272" height="60" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1492" y="1682.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">15 Dec-10 Jan 10:00</tspan></text><text x="1492" y="1701.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">maintenance holidays</tspan></text>
+<text x="0" y="1753.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Not swing bot but in the same crontab: Thu 23:30 algo-reporter weekly report; hourly :05 crypto listing_short_dry (crypto-bot-volatile-v2).</tspan></text>
+<rect x="0" y="2000" width="568" height="116" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="2043.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">FIXED 20 Dec - 17:00 collision.</tspan><tspan font-weight="400"> stress_alert ran the same minute as</tspan></text><text x="12" y="2062.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">cash_update (which rewrites NIFTYBEES). Moved to 17:20 IST (cron 50 11 *</tspan></text><text x="12" y="2080.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">* 1-5).</tspan></text>
+<rect x="592" y="2000" width="568" height="116" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="604" y="2043.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">FIXED 20 Dec - log rotation.</tspan><tspan font-weight="400"> /etc/logrotate.d/swing-bot:</tspan></text><text x="604" y="2062.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">logs/systemd_*.log rotate at 20 MB, keep 4 compressed (copytruncate).</tspan></text><text x="604" y="2080.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">Daily logrotate runs it.</tspan></text>
+<rect x="1184" y="2000" width="568" height="116" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1196" y="2034.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">FIXED 20 Dec - cron health check.</tspan><tspan font-weight="400"> cron_check.py reads the live crontab,</tspan></text><text x="1196" y="2052.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">flags any job whose log wasn&#x27;t written after its scheduled run (NSE</tspan></text><text x="1196" y="2071.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">holidays skipped), checks the 5 services + trader heartbeat. Telegram</tspan></text><text x="1196" y="2089.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">only on new misses / recoveries.</tspan></text>
+<rect x="0" y="2140" width="568" height="116" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="12" y="2174.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">FIXED 20 Dec - clutter.</tspan><tspan font-weight="400"> 17 old .bak deleted; 36 research output dirs (1.3</tspan></text><text x="12" y="2192.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">GB) moved to research_out/; 38 research scripts committed; data/output</tspan></text><text x="12" y="2211.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">dirs in .gitignore. Kept in place: base_coa, layout_out, sizing_out + 6</tspan></text><text x="12" y="2229.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">dirs live scripts touch.</tspan></text>
+<rect x="592" y="2140" width="568" height="116" rx="10" fill="#F9C5D5" stroke="#00000014"/>
+<text x="604" y="2192.8" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">Crypto job in swing crontab</tspan><tspan font-weight="400"> - listing_short_dry belongs to</tspan></text><text x="604" y="2211.3" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">crypto-bot-volatile-v2; harmless, but should live with that bot&#x27;s jobs.</tspan></text>
+<rect x="1380" y="468" width="300" height="72" rx="10" fill="#EEEDEA" stroke="#00000014"/>
+<text x="1392" y="489.6" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="700">cron_check</tspan><tspan font-weight="400"> every 30 min (:20/:50)</tspan></text><text x="1392" y="508.1" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">reads crontab, flags missed jobs +</tspan></text><text x="1392" y="526.5" font-size="14" fill="#1f2328" text-anchor="start"><tspan font-weight="400">services</tspan></text>
+<path d="M300 120.0 L460 120.0" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="357.5" y="99.0" width="45" height="18" rx="4" fill="#ffffff"/>
+<text x="380.0" y="112.0" font-size="12" fill="#5c5a55" text-anchor="middle">ticks</text>
+<path d="M760 120.0 L920 120.0" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="814.0" y="99.0" width="52" height="18" rx="4" fill="#ffffff"/>
+<text x="840.0" y="112.0" font-size="12" fill="#5c5a55" text-anchor="middle">writes</text>
+<path d="M460 216.0 L380.0 216.0 L380.0 120.0 L300 120.0" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="333.0" y="155.0" width="94" height="18" rx="4" fill="#ffffff"/>
+<text x="380.0" y="168.0" font-size="12" fill="#5c5a55" text-anchor="middle">orders, GTTs</text>
+<path d="M760 216.0 L920 216.0" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="786.0" y="195.0" width="108" height="18" rx="4" fill="#ffffff"/>
+<text x="840.0" y="208.0" font-size="12" fill="#5c5a55" text-anchor="middle">reads / writes</text>
+<path d="M760 312.0 L920 312.0" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="814.0" y="291.0" width="52" height="18" rx="4" fill="#ffffff"/>
+<text x="840.0" y="304.0" font-size="12" fill="#5c5a55" text-anchor="middle">writes</text>
+<path d="M1220 408.0 L1380 408.0" fill="none" stroke="#1f2328" stroke-width="1.6" marker-end="url(#ah)"/>
+<rect x="1277.5" y="387.0" width="45" height="18" rx="4" fill="#ffffff"/>
+<text x="1300.0" y="400.0" font-size="12" fill="#5c5a55" text-anchor="middle">feeds</text>
+<text x="-40" y="2336" font-size="13" fill="#8a877f">Rendered from the Claude whiteboard "Swing bot system map" - 2026-12-20</text>
+</svg>
