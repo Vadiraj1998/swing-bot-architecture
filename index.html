@@ -1,133 +1,138 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zerodha swing bot - system map</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;background:#e9e7e2;font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;color:#1f2328}
-header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#0f1115;color:#cfd3da;font-size:14px}
+:root{--bg:#e9e7e2;--board:#fff;--ink:#1f2328;--muted:#5c5a55;--cont:#FAF9F6;--cline:#D8D5CE;--gray:#EEEDEA;--orange:#FFD3A6;--pink:#F9C5D5;--green:#CFEBD3;--line:#00000014;--hl:#e8590c}
+html.dark{--bg:#0b0d12;--board:#0f1218;--ink:#e3e6ea;--muted:#9aa1ab;--cont:#141820;--cline:#262c36;--gray:#1c212a;--orange:#4a3018;--pink:#4a2433;--green:#1d3a26;--line:#ffffff10;--hl:#ff922b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);font-family:Inter,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+header{position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#0f1115;color:#cfd3da;font-size:14px;border-bottom:1px solid #1f242c}
 header b{flex:1}button{background:#1c2028;color:#cfd3da;border:1px solid #2a2e36;border-radius:6px;padding:5px 11px;cursor:pointer;font:inherit}
 #z{min-width:44px;text-align:center;opacity:.7}
 #wrap{overflow:auto;height:calc(100vh - 46px)}
 #sizer{position:relative}
-#board{position:absolute;left:0;top:0;width:1880px;height:2180px;background:#fff;transform-origin:0 0}
-.c{position:absolute;background:#FAF9F6;border:1.5px solid #D8D5CE;border-radius:14px}
-.c h2{position:absolute;top:-30px;left:4px;margin:0;font-size:17px;color:#5c5a55;white-space:nowrap}
-.s{position:absolute;display:flex;align-items:center;padding:6px 12px;border-radius:10px;border:1px solid #00000014;line-height:1.32;transition:box-shadow .12s,transform .12s}
-.s:hover{box-shadow:0 4px 14px #0002;transform:translateY(-1px);z-index:2}
+#board{position:absolute;left:0;top:0;width:1880px;height:2180px;background:var(--board);transform-origin:0 0}
+.c{position:absolute;background:var(--cont);border:1.5px solid var(--cline);border-radius:14px}
+.c h2{position:absolute;top:-30px;left:4px;margin:0;font-size:17px;color:var(--muted);white-space:nowrap}
+.s{position:absolute;display:flex;align-items:center;padding:6px 12px;border-radius:10px;border:1px solid var(--line);line-height:1.32;transition:box-shadow .12s,transform .12s}
+.k-gray{background:var(--gray)}.k-orange{background:var(--orange)}.k-pink{background:var(--pink)}.k-green{background:var(--green)}
+html.dark .k-orange{border-color:#a0612a}
+.s:hover{box-shadow:0 4px 14px #0004;transform:translateY(-1px);z-index:2}
 .t{position:absolute;margin:0;font-weight:400;line-height:1.32}h1.t{font-weight:600;letter-spacing:-.5px}h3.t{font-weight:500}
-.l{position:absolute;z-index:4;transform:translate(-50%,-100%);background:#fff;padding:1px 5px;border-radius:4px;font:12px Inter,"Segoe UI",sans-serif;font-style:normal;color:#5c5a55;white-space:nowrap}
-svg{position:absolute;left:0;top:0;pointer-events:none;z-index:3}svg path{fill:none;stroke:#1f2328;stroke-width:1.6;marker-end:url(#ah)}
-mark{background:#ffe066}
+.l{position:absolute;z-index:4;transform:translate(-50%,-100%);background:var(--board);padding:1px 5px;border-radius:4px;font:12px Inter,"Segoe UI",sans-serif;font-style:normal;color:var(--muted);white-space:nowrap}
+svg{position:absolute;left:0;top:0;pointer-events:none;z-index:3}svg path{fill:none;stroke:var(--ink);stroke-width:1.6;marker-end:url(#ah)}
 </style></head><body>
 <header><b>Zerodha swing bot · system map</b><input id="q" placeholder="Find…" style="background:#1c2028;color:#cfd3da;border:1px solid #2a2e36;border-radius:6px;padding:5px 8px;width:130px">
-<button onclick="zoom(1/1.25)">−</button><span id="z">Fit</span><button onclick="zoom(1.25)">+</button><button onclick="fit()">Fit</button><button onclick="setS(1)">100%</button></header>
+<button onclick="zoom(1/1.25)">−</button><span id="z">Fit</span><button onclick="zoom(1.25)">+</button><button onclick="fit()">Fit</button><button onclick="setS(1)">100%</button><button id="th" title="Light / dark" onclick="theme(!document.documentElement.classList.contains('dark'))">Theme</button></header>
 <div id="wrap"><div id="sizer"><div id="board">
 <section class="c" style="left:40px;top:290px;width:1800px;height:700px"><h2>Architecture: what talks to what</h2></section>
 <section class="c" style="left:40px;top:1090px;width:1800px;height:1060px"><h2>Daily schedule - IST, weekdays unless noted (crontab is in UTC: subtract 5:30)</h2></section>
 <h1 class="t" style="left:80px;top:60px;font-size:44px;white-space:nowrap;">Zerodha swing bot - system map</h1>
 <p class="t" style="left:80px;top:130px;font-size:15px;width:1260px;">Everything that runs on an OCI ARM server for the swing bot, as of 20 Dec 2026. <b>Top:</b> 5 always-on services, the files they share, and what they talk to. <b>Bottom:</b> 60 cron jobs in the order they run through a trading day (IST). Orange = places real orders or moves money.</p>
-<div class="s" style="left:1420px;top:120px;width:300px;height:44px;background:#FFD3A6;font-size:13px;text-align:center;justify-content:center"><span>Places real orders / moves money</span></div>
+<div class="s k-orange" style="left:1420px;top:120px;width:300px;height:44px;font-size:13px;text-align:center;justify-content:center"><span>Places real orders / moves money</span></div>
 <h3 class="t" style="left:80px;top:318px;font-size:26px;white-space:nowrap;">External</h3>
 <h3 class="t" style="left:540px;top:318px;font-size:26px;white-space:nowrap;">Always-on services (systemd)</h3>
 <h3 class="t" style="left:1000px;top:318px;font-size:26px;white-space:nowrap;">State &amp; data files</h3>
 <h3 class="t" style="left:1460px;top:318px;font-size:26px;white-space:nowrap;">What you see</h3>
-<div class="s" style="left:80px;top:374px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Kite Connect API</b><br>quotes, ticks, orders, GTTs, history</span></div>
-<div class="s" style="left:80px;top:470px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>NSE website</b><br>holidays, corporate actions, bhav</span></div>
-<div class="s" style="left:80px;top:566px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Telegram</b> (+ Discord)</span></div>
-<div class="s" style="left:80px;top:662px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Backups</b><br>OCI Object Storage 07:30, Google Drive (rclone)</span></div>
-<div class="s" style="left:80px;top:758px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>GitHub</b> zerodha-swing-bot</span></div>
-<div class="s" style="left:540px;top:374px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>price_cache</b> - WebSocket ticks<br>self-restarts if feed silent 180 s</span></div>
-<div class="s" style="left:540px;top:470px;width:300px;height:72px;background:#FFD3A6;font-size:13px;text-align:left;justify-content:flex-start"><span><b>swing_trader</b> - entries 09:30, exits,<br>GTTs, special sessions (Muhurat)</span></div>
-<div class="s" style="left:540px;top:566px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>pnl_tracker</b> - live MTM every 5 min</span></div>
-<div class="s" style="left:540px;top:662px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>swing_dash</b>  - API + React dashboard</span></div>
-<div class="s" style="left:540px;top:758px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>paper_watch</b> - paper book</span></div>
-<div class="s" style="left:540px;top:854px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>All 3 trading services restart 07:45 daily<br>after the Kite token sync</span></div>
-<div class="s" style="left:1000px;top:374px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>state/price_cache.json<br>latest prices</span></div>
-<div class="s" style="left:1000px;top:470px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>state/swing_state.json<br>positions + closed trades</span></div>
-<div class="s" style="left:1000px;top:566px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>pnl_daily.csv, account.json, liquid.json</span></div>
-<div class="s" style="left:1000px;top:662px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>data95 / data210_kite_clean_v2<br>F&amp;O daily candles, refreshed 16:20</span></div>
-<div class="s" style="left:1000px;top:758px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>data_cash/  2,600 non-F&amp;O stocks<br>+ NIFTYBEES, updated 17:00</span></div>
-<div class="s" style="left:1000px;top:854px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>state/nse_holidays.json<br>synced from NSE 20:37 daily</span></div>
-<div class="s" style="left:1460px;top:374px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>React dashboard /app</b><br>served by swing_dash, incl. Weekly X card</span></div>
-<div class="s" style="left:1460px;top:470px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Telegram alerts</b><br>trades, failures, stress, Saturday card</span></div>
-<div class="s" style="left:1460px;top:566px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>decisions.csv + README</b><br>via log_decision.py, in git</span></div>
-<div class="s" style="left:1460px;top:662px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Backtests &amp; research</b><br>backtest_portfolio.py, ~/intraday_lab</span></div>
+<div class="s k-gray" style="left:80px;top:374px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Kite Connect API</b><br>quotes, ticks, orders, GTTs, history</span></div>
+<div class="s k-gray" style="left:80px;top:470px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>NSE website</b><br>holidays, corporate actions, bhav</span></div>
+<div class="s k-gray" style="left:80px;top:566px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Telegram</b> (+ Discord)</span></div>
+<div class="s k-gray" style="left:80px;top:662px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Backups</b><br>OCI Object Storage 07:30, Google Drive (rclone)</span></div>
+<div class="s k-gray" style="left:80px;top:758px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>GitHub</b> zerodha-swing-bot</span></div>
+<div class="s k-gray" style="left:540px;top:374px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>price_cache</b> - WebSocket ticks<br>self-restarts if feed silent 180 s</span></div>
+<div class="s k-orange" style="left:540px;top:470px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>swing_trader</b> - entries 09:30, exits,<br>GTTs, special sessions (Muhurat)</span></div>
+<div class="s k-gray" style="left:540px;top:566px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>pnl_tracker</b> - live MTM every 5 min</span></div>
+<div class="s k-gray" style="left:540px;top:662px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>swing_dash</b>  - API + React dashboard</span></div>
+<div class="s k-gray" style="left:540px;top:758px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>paper_watch</b> - paper book</span></div>
+<div class="s k-gray" style="left:540px;top:854px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span>All 3 trading services restart 07:45 daily<br>after the Kite token sync</span></div>
+<div class="s k-gray" style="left:1000px;top:374px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span>state/price_cache.json<br>latest prices</span></div>
+<div class="s k-gray" style="left:1000px;top:470px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span>state/swing_state.json<br>positions + closed trades</span></div>
+<div class="s k-gray" style="left:1000px;top:566px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span>pnl_daily.csv, account.json, liquid.json</span></div>
+<div class="s k-gray" style="left:1000px;top:662px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span>data95 / data210_kite_clean_v2<br>F&amp;O daily candles, refreshed 16:20</span></div>
+<div class="s k-gray" style="left:1000px;top:758px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span>data_cash/  2,600 non-F&amp;O stocks<br>+ NIFTYBEES, updated 17:00</span></div>
+<div class="s k-gray" style="left:1000px;top:854px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span>state/nse_holidays.json<br>synced from NSE 20:37 daily</span></div>
+<div class="s k-gray" style="left:1460px;top:374px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>React dashboard /app</b><br>served by swing_dash, incl. Weekly X card</span></div>
+<div class="s k-gray" style="left:1460px;top:470px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Telegram alerts</b><br>trades, failures, stress, Saturday card</span></div>
+<div class="s k-gray" style="left:1460px;top:566px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>decisions.csv + README</b><br>via log_decision.py, in git</span></div>
+<div class="s k-gray" style="left:1460px;top:662px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>Backtests &amp; research</b><br>backtest_portfolio.py, ~/intraday_lab</span></div>
 <h3 class="t" style="left:80px;top:1130px;font-size:26px;white-space:nowrap;">Pre-market</h3>
 <p class="t" style="left:80px;top:1172px;font-size:13px;white-space:nowrap;">07:30 - 09:15</p>
-<div class="s" style="left:80px;top:1200px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>07:30 backup_to_oci (daily)</span></div>
-<div class="s" style="left:80px;top:1268px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>07:45 Kite token sync, restart<br>trader + price_cache + pnl (daily)</span></div>
-<div class="s" style="left:80px;top:1336px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>08:30 reminders (daily)</span></div>
-<div class="s" style="left:80px;top:1404px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>08:45 cert_check (daily)</span></div>
-<div class="s" style="left:80px;top:1472px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>08:45 corp_actions kitecheck</span></div>
-<div class="s" style="left:80px;top:1540px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>08:45 market_archive instruments</span></div>
-<div class="s" style="left:80px;top:1608px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>09:04 snapshot_service run</span></div>
-<div class="s" style="left:80px;top:1676px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>09:12 account_tracker reconcile</span></div>
+<div class="s k-gray" style="left:80px;top:1200px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>07:30 backup_to_oci (daily)</span></div>
+<div class="s k-gray" style="left:80px;top:1268px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>07:45 Kite token sync, restart<br>trader + price_cache + pnl (daily)</span></div>
+<div class="s k-gray" style="left:80px;top:1336px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>08:30 reminders (daily)</span></div>
+<div class="s k-gray" style="left:80px;top:1404px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>08:45 cert_check (daily)</span></div>
+<div class="s k-gray" style="left:80px;top:1472px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>08:45 corp_actions kitecheck</span></div>
+<div class="s k-gray" style="left:80px;top:1540px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>08:45 market_archive instruments</span></div>
+<div class="s k-gray" style="left:80px;top:1608px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:04 snapshot_service run</span></div>
+<div class="s k-gray" style="left:80px;top:1676px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:12 account_tracker reconcile</span></div>
 <h3 class="t" style="left:376px;top:1130px;font-size:26px;white-space:nowrap;">Open</h3>
 <p class="t" style="left:376px;top:1172px;font-size:13px;white-space:nowrap;">09:15 - 10:00</p>
-<div class="s" style="left:376px;top:1200px;width:272px;height:60px;background:#FFD3A6;font-size:13px;text-align:left;justify-content:flex-start"><span>09:16 liquid_park morning<br>redeem LIQUIDCASE for buys</span></div>
-<div class="s" style="left:376px;top:1268px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>09:16 entry_quote snap</span></div>
-<div class="s" style="left:376px;top:1336px;width:272px;height:60px;background:#FFD3A6;font-size:13px;text-align:left;justify-content:flex-start"><span>09:20 corp_actions gtt<br>re-place adjusted GTTs</span></div>
-<div class="s" style="left:376px;top:1404px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>09:29 entry_quote snap</span></div>
-<div class="s" style="left:376px;top:1472px;width:272px;height:60px;background:#FFD3A6;font-size:13px;text-align:left;justify-content:flex-start"><span>09:30 swing_trader entries<br>(inside the service)</span></div>
-<div class="s" style="left:376px;top:1540px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>10:00 entry_quote snap</span></div>
+<div class="s k-orange" style="left:376px;top:1200px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:16 liquid_park morning<br>redeem LIQUIDCASE for buys</span></div>
+<div class="s k-gray" style="left:376px;top:1268px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:16 entry_quote snap</span></div>
+<div class="s k-orange" style="left:376px;top:1336px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:20 corp_actions gtt<br>re-place adjusted GTTs</span></div>
+<div class="s k-gray" style="left:376px;top:1404px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:29 entry_quote snap</span></div>
+<div class="s k-orange" style="left:376px;top:1472px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>09:30 swing_trader entries<br>(inside the service)</span></div>
+<div class="s k-gray" style="left:376px;top:1540px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>10:00 entry_quote snap</span></div>
 <h3 class="t" style="left:672px;top:1130px;font-size:26px;white-space:nowrap;">Market hours</h3>
 <p class="t" style="left:672px;top:1172px;font-size:13px;white-space:nowrap;">repeating, 08:30 - 16:25</p>
-<div class="s" style="left:672px;top:1200px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>every 5 min: paper_book, ostop_shadow,<br>peak_tracker, ars_opt_dry</span></div>
-<div class="s" style="left:672px;top:1268px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>every 5 min to 15:25: capacity_shadow</span></div>
-<div class="s" style="left:672px;top:1336px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>every 30 min: fut_shadow snap,<br>account_tracker status</span></div>
-<div class="s" style="left:672px;top:1404px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>:05 and :35: fut_shadow run</span></div>
-<div class="s" style="left:672px;top:1472px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>every 10 min: snapshot_service<br>watchdog (restarts if missing)</span></div>
-<div class="s" style="left:672px;top:1540px;width:272px;height:60px;background:#FFD3A6;font-size:13px;text-align:left;justify-content:flex-start"><span>15:00 liquid_park auto<br>park idle cash in LIQUIDCASE</span></div>
-<div class="s" style="left:672px;top:1608px;width:272px;height:60px;background:#FFD3A6;font-size:13px;text-align:left;justify-content:flex-start"><span>15:20 futures-only max-hold exits<br>(inside swing_trader)</span></div>
+<div class="s k-gray" style="left:672px;top:1200px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>every 5 min: paper_book, ostop_shadow,<br>peak_tracker, ars_opt_dry</span></div>
+<div class="s k-gray" style="left:672px;top:1268px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>every 5 min to 15:25: capacity_shadow</span></div>
+<div class="s k-gray" style="left:672px;top:1336px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>every 30 min: fut_shadow snap,<br>account_tracker status</span></div>
+<div class="s k-gray" style="left:672px;top:1404px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>:05 and :35: fut_shadow run</span></div>
+<div class="s k-gray" style="left:672px;top:1472px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>every 10 min: snapshot_service<br>watchdog (restarts if missing)</span></div>
+<div class="s k-orange" style="left:672px;top:1540px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>15:00 liquid_park auto<br>park idle cash in LIQUIDCASE</span></div>
+<div class="s k-orange" style="left:672px;top:1608px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>15:20 futures-only max-hold exits<br>(inside swing_trader)</span></div>
 <h3 class="t" style="left:968px;top:1130px;font-size:26px;white-space:nowrap;">Close</h3>
 <p class="t" style="left:968px;top:1172px;font-size:13px;white-space:nowrap;">15:45 - 16:30</p>
-<div class="s" style="left:968px;top:1200px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>15:47 market_archive eod</span></div>
-<div class="s" style="left:968px;top:1268px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>15:50 account_tracker snapshot</span></div>
-<div class="s" style="left:968px;top:1336px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>15:50 nse_extras kite</span></div>
-<div class="s" style="left:968px;top:1404px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>15:55 peak_tracker summary</span></div>
-<div class="s" style="left:968px;top:1472px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>15:55 pnl_daily</span></div>
-<div class="s" style="left:968px;top:1540px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>15:55 snapshot_service finalize</span></div>
-<div class="s" style="left:968px;top:1608px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>16:00 swing_scanner<br>next-day signals + regime</span></div>
-<div class="s" style="left:968px;top:1676px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>16:05 liquid_park status</span></div>
-<div class="s" style="left:968px;top:1744px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>16:10 capacity_shadow eod</span></div>
-<div class="s" style="left:968px;top:1812px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>16:15 capital_advisor</span></div>
-<div class="s" style="left:968px;top:1880px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>16:20 refresh_daily<br>F&amp;O data re-download</span></div>
+<div class="s k-gray" style="left:968px;top:1200px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>15:47 market_archive eod</span></div>
+<div class="s k-gray" style="left:968px;top:1268px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>15:50 account_tracker snapshot</span></div>
+<div class="s k-gray" style="left:968px;top:1336px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>15:50 nse_extras kite</span></div>
+<div class="s k-gray" style="left:968px;top:1404px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>15:55 peak_tracker summary</span></div>
+<div class="s k-gray" style="left:968px;top:1472px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>15:55 pnl_daily</span></div>
+<div class="s k-gray" style="left:968px;top:1540px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>15:55 snapshot_service finalize</span></div>
+<div class="s k-gray" style="left:968px;top:1608px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>16:00 swing_scanner<br>next-day signals + regime</span></div>
+<div class="s k-gray" style="left:968px;top:1676px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>16:05 liquid_park status</span></div>
+<div class="s k-gray" style="left:968px;top:1744px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>16:10 capacity_shadow eod</span></div>
+<div class="s k-gray" style="left:968px;top:1812px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>16:15 capital_advisor</span></div>
+<div class="s k-gray" style="left:968px;top:1880px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>16:20 refresh_daily<br>F&amp;O data re-download</span></div>
 <h3 class="t" style="left:1264px;top:1130px;font-size:26px;white-space:nowrap;">Evening</h3>
 <p class="t" style="left:1264px;top:1172px;font-size:13px;white-space:nowrap;">16:30 - 24:00</p>
-<div class="s" style="left:1264px;top:1200px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>16:30-23:25 paper_book MCX, 5 min</span></div>
-<div class="s" style="left:1264px;top:1268px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>17:00 corp_actions check</span></div>
-<div class="s" style="left:1264px;top:1336px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>17:00 cash_update (data_cash)</span></div>
-<div class="s" style="left:1264px;top:1404px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>17:20 stress_alert<br>market-stress Telegram (start/clear)</span></div>
-<div class="s" style="left:1264px;top:1472px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>18:30 expiry_minutes</span></div>
-<div class="s" style="left:1264px;top:1540px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>20:30 bhav_daily</span></div>
-<div class="s" style="left:1264px;top:1608px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>20:35 nse_extras run</span></div>
-<div class="s" style="left:1264px;top:1676px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>20:37 nse_holiday_sync (daily)</span></div>
-<div class="s" style="left:1264px;top:1744px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>21:00 bhav_idx_download</span></div>
-<div class="s" style="left:1264px;top:1812px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>22:00 market_archive sync (daily)</span></div>
-<div class="s" style="left:1264px;top:1880px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>23:45 market_archive eod-mcx</span></div>
-<div class="s" style="left:1264px;top:1948px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>23:50 expiry_minutes MCX</span></div>
+<div class="s k-gray" style="left:1264px;top:1200px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>16:30-23:25 paper_book MCX, 5 min</span></div>
+<div class="s k-gray" style="left:1264px;top:1268px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>17:00 corp_actions check</span></div>
+<div class="s k-gray" style="left:1264px;top:1336px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>17:00 cash_update (data_cash)</span></div>
+<div class="s k-gray" style="left:1264px;top:1404px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>17:20 stress_alert<br>market-stress Telegram (start/clear)</span></div>
+<div class="s k-gray" style="left:1264px;top:1472px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>18:30 expiry_minutes</span></div>
+<div class="s k-gray" style="left:1264px;top:1540px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>20:30 bhav_daily</span></div>
+<div class="s k-gray" style="left:1264px;top:1608px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>20:35 nse_extras run</span></div>
+<div class="s k-gray" style="left:1264px;top:1676px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>20:37 nse_holiday_sync (daily)</span></div>
+<div class="s k-gray" style="left:1264px;top:1744px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>21:00 bhav_idx_download</span></div>
+<div class="s k-gray" style="left:1264px;top:1812px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>22:00 market_archive sync (daily)</span></div>
+<div class="s k-gray" style="left:1264px;top:1880px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>23:45 market_archive eod-mcx</span></div>
+<div class="s k-gray" style="left:1264px;top:1948px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>23:50 expiry_minutes MCX</span></div>
 <h3 class="t" style="left:1560px;top:1130px;font-size:26px;white-space:nowrap;">Weekly / monthly</h3>
-<div class="s" style="left:1560px;top:1200px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Fri 16:15 capacity_shadow report</span></div>
-<div class="s" style="left:1560px;top:1268px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Fri 16:20 ars_opt_dry report</span></div>
-<div class="s" style="left:1560px;top:1336px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Fri 21:30 shortfall_report</span></div>
-<div class="s" style="left:1560px;top:1404px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Sat 10:00 maintenance all</span></div>
-<div class="s" style="left:1560px;top:1472px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Sat 18:00 share_weekly - X card</span></div>
-<div class="s" style="left:1560px;top:1540px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Sun 08:30 weekly_snapshot</span></div>
-<div class="s" style="left:1560px;top:1608px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Sun 11:30 cash_download</span></div>
-<div class="s" style="left:1560px;top:1676px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Sun 18:00 lot_refresh</span></div>
-<div class="s" style="left:1560px;top:1744px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Sun 18:05 ostop_shadow summary</span></div>
-<div class="s" style="left:1560px;top:1812px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>1st 17:30 parity_monthly</span></div>
-<div class="s" style="left:1560px;top:1880px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>Quarterly 10:00 maintenance</span></div>
-<div class="s" style="left:1560px;top:1948px;width:272px;height:60px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span>15 Dec-10 Jan 10:00<br>maintenance holidays</span></div>
+<div class="s k-gray" style="left:1560px;top:1200px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Fri 16:15 capacity_shadow report</span></div>
+<div class="s k-gray" style="left:1560px;top:1268px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Fri 16:20 ars_opt_dry report</span></div>
+<div class="s k-gray" style="left:1560px;top:1336px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Fri 21:30 shortfall_report</span></div>
+<div class="s k-gray" style="left:1560px;top:1404px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Sat 10:00 maintenance all</span></div>
+<div class="s k-gray" style="left:1560px;top:1472px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Sat 18:00 share_weekly - X card</span></div>
+<div class="s k-gray" style="left:1560px;top:1540px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Sun 08:30 weekly_snapshot</span></div>
+<div class="s k-gray" style="left:1560px;top:1608px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Sun 11:30 cash_download</span></div>
+<div class="s k-gray" style="left:1560px;top:1676px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Sun 18:00 lot_refresh</span></div>
+<div class="s k-gray" style="left:1560px;top:1744px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Sun 18:05 ostop_shadow summary</span></div>
+<div class="s k-gray" style="left:1560px;top:1812px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>1st 17:30 parity_monthly</span></div>
+<div class="s k-gray" style="left:1560px;top:1880px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>Quarterly 10:00 maintenance</span></div>
+<div class="s k-gray" style="left:1560px;top:1948px;width:272px;height:60px;font-size:13px;text-align:left;justify-content:flex-start"><span>15 Dec-10 Jan 10:00<br>maintenance holidays</span></div>
 <p class="t" style="left:80px;top:2030px;font-size:13px;width:1700px;">Not swing bot but in the same crontab: Thu 23:30 algo-reporter weekly report; hourly :05 crypto listing_short_dry (crypto-bot-volatile-v2).</p>
-<div class="s" style="left:1460px;top:758px;width:300px;height:72px;background:#EEEDEA;font-size:13px;text-align:left;justify-content:flex-start"><span><b>cron_check</b> every 30 min (:20/:50)<br>reads crontab, flags missed jobs + services</span></div>
+<div class="s k-gray" style="left:1460px;top:758px;width:300px;height:72px;font-size:13px;text-align:left;justify-content:flex-start"><span><b>cron_check</b> every 30 min (:20/:50)<br>reads crontab, flags missed jobs + services</span></div>
 <i class="l" style="left:460.0px;top:402.0px">ticks</i>
 <i class="l" style="left:920.0px;top:402.0px">writes</i>
 <i class="l" style="left:460.0px;top:458.0px">orders, GTTs</i>
 <i class="l" style="left:920.0px;top:498.0px">reads / writes</i>
 <i class="l" style="left:920.0px;top:594.0px">writes</i>
 <i class="l" style="left:1380.0px;top:690.0px">feeds</i>
-<svg width="1880" height="2180"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:#1f2328;stroke:none;marker-end:none"/></marker></defs><path d="M380 410.0 L540 410.0"/><path d="M840 410.0 L1000 410.0"/><path d="M540 506.0 L460.0 506.0 L460.0 410.0 L380 410.0"/><path d="M840 506.0 L1000 506.0"/><path d="M840 602.0 L1000 602.0"/><path d="M1300 698.0 L1460 698.0"/></svg>
+<svg width="1880" height="2180"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink);stroke:none;marker-end:none"/></marker></defs><path d="M380 410.0 L540 410.0"/><path d="M840 410.0 L1000 410.0"/><path d="M540 506.0 L460.0 506.0 L460.0 410.0 L380 410.0"/><path d="M840 506.0 L1000 506.0"/><path d="M840 602.0 L1000 602.0"/><path d="M1300 698.0 L1460 698.0"/></svg>
 </div></div></div>
 <script>
+function theme(d){document.documentElement.classList.toggle('dark',d);try{localStorage.setItem('mapTheme',d?'dark':'light')}catch(e){}}
+(function(){let t=null;try{t=localStorage.getItem('mapTheme')}catch(e){}const q=new URLSearchParams(location.search).get('theme');theme(q?q==='dark':t?t==='dark':(window.self!==window.top||matchMedia('(prefers-color-scheme: dark)').matches))})();
 const W=1880,H=2180,b=document.getElementById('board'),wrap=document.getElementById('wrap'),sz=document.getElementById('sizer'),lbl=document.getElementById('z');let s=1,fitted=true;
 function setS(n,cx,cy){cx??=wrap.clientWidth/2;cy??=wrap.clientHeight/2;const px=(wrap.scrollLeft+cx)/s,py=(wrap.scrollTop+cy)/s;
  s=Math.max(.15,Math.min(3,n));b.style.transform='scale('+s+')';sz.style.width=W*s+'px';sz.style.height=H*s+'px';
